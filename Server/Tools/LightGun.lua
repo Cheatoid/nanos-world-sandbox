@@ -44,4 +44,4 @@ function LightGun:OnSpawnLight(player, spawn_location, relative_location, relati
 	Particle(spawn_location, direction:ToOrientationRotator(), "nanos-world::P_DirectionalBurst"):SetParameterColor("Color", lamp.light:GetColor())
 end
 
-LightGun.SubscribeRemote("SpawnLight", LightGun.OnSpawnLight)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(LightGun, "SpawnLight", LightGun.OnSpawnLight)

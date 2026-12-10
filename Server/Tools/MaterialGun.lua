@@ -29,5 +29,5 @@ function MaterialGun:OnResetMaterial(player, entity, hit_location, direction, in
 	Particle(hit_location, direction:ToOrientationRotator(), "nanos-world::P_DirectionalBurst")
 end
 
-MaterialGun.SubscribeRemote("ApplyMaterial", MaterialGun.OnApplyMaterial)
-MaterialGun.SubscribeRemote("ResetMaterial", MaterialGun.OnResetMaterial)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(MaterialGun, "ApplyMaterial", MaterialGun.OnApplyMaterial)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(MaterialGun, "ResetMaterial", MaterialGun.OnResetMaterial)

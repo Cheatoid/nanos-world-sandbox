@@ -39,4 +39,4 @@ function SliderGun:OnAttach(player, targeting_first_to, targeting_first_relative
 	SpawnHistory.AddItemToHistory(player, cable)
 end
 
-SliderGun.SubscribeRemote("SliderAttach", SliderGun.OnAttach)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(SliderGun, "SliderAttach", SliderGun.OnAttach)

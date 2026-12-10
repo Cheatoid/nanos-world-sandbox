@@ -48,5 +48,5 @@ function PhotoFrame:OnSetFrame(player, mesh)
 	SpawnHistory.UpdateItemOwnership(player, self)
 end
 
-PhotoFrame.SubscribeRemote("SetPhoto", PhotoFrame.OnSetPhoto)
-PhotoFrame.SubscribeRemote("SetFrame", PhotoFrame.OnSetFrame)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(PhotoFrame, "SetPhoto", PhotoFrame.OnSetPhoto)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(PhotoFrame, "SetFrame", PhotoFrame.OnSetFrame)

@@ -113,5 +113,5 @@ function Door:OnDestroy()
 end
 
 Door.Subscribe("Destroy", Door.OnDestroy)
-Door.SubscribeRemote("SetStyle", Door.SetStyle)
-Door.SubscribeRemote("Toggle", Door.OnForceToggle)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(Door, "SetStyle", Door.SetStyle)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(Door, "Toggle", Door.OnForceToggle)

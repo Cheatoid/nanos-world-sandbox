@@ -30,4 +30,4 @@ function BalloonGun:OnSpawnBalloon(player, spawn_location, relative_location, re
 	Particle(spawn_location, direction:ToOrientationRotator(), "nanos-world::P_DirectionalBurst"):SetParameterColor("Color", balloon:GetMaterialColorParameter("Tint"))
 end
 
-BalloonGun.SubscribeRemote("SpawnBalloon", BalloonGun.OnSpawnBalloon)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(BalloonGun, "SpawnBalloon", BalloonGun.OnSpawnBalloon)

@@ -38,4 +38,4 @@ Events.SubscribeRemote("ToggleResizing", function(player, is_resizing)
 	player:GetControlledCharacter():SetCanAim(not is_resizing)
 end)
 
-ResizerGun.SubscribeRemote("ResizeObject", ResizerGun.OnResizeObject)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(ResizerGun, "ResizeObject", ResizerGun.OnResizeObject)

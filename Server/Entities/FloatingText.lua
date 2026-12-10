@@ -66,6 +66,6 @@ function FloatingText:SetWordSize(player, size)
 	self:UpdateScale()
 end
 
-FloatingText.SubscribeRemote("SetText", FloatingText.SetText)
-FloatingText.SubscribeRemote("SetColor", FloatingText.SetColor)
-FloatingText.SubscribeRemote("SetWordSize", FloatingText.SetWordSize)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(FloatingText, "SetText", FloatingText.SetText)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(FloatingText, "SetColor", FloatingText.SetColor)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(FloatingText, "SetWordSize", FloatingText.SetWordSize)

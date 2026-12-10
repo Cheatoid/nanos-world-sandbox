@@ -86,6 +86,6 @@ function Wheel:SetDirection(player, is_reversed)
 end
 
 
-Wheel.SubscribeRemote("SetActive", Wheel.SetActive)
-Wheel.SubscribeRemote("SetCustomAngularForce", Wheel.SetCustomAngularForce)
-Wheel.SubscribeRemote("SetDirection", Wheel.SetDirection)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(Wheel, "SetActive", Wheel.SetActive)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(Wheel, "SetCustomAngularForce", Wheel.SetCustomAngularForce)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(Wheel, "SetDirection", Wheel.SetDirection)

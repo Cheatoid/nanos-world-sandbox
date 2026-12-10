@@ -209,6 +209,6 @@ end
 PhysicsGun.Subscribe("Destroy", PhysicsGun.OnDestroyed)
 
 -- TODO this broke if using 'PickUp' name
-PhysicsGun.SubscribeRemote("PickUpObject", PhysicsGun.OnPickUpObject)
-PhysicsGun.SubscribeRemote("Toggle", PhysicsGun.OnToggle)
-PhysicsGun.SubscribeRemote("Drop", PhysicsGun.StopParticles)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(PhysicsGun, "PickUpObject", PhysicsGun.OnPickUpObject)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(PhysicsGun, "Toggle", PhysicsGun.OnToggle)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(PhysicsGun, "Drop", PhysicsGun.StopParticles)

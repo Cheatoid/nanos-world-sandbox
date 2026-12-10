@@ -40,7 +40,7 @@ function InstantCamera:Activate(player_instigator, causer)
 	self:CallRemoteEvent("ForceTakePhoto", player_instigator)
 end
 
-InstantCamera.SubscribeRemote("TakePhoto", InstantCamera.OnTakePhoto)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(InstantCamera, "TakePhoto", InstantCamera.OnTakePhoto)
 
 
 

@@ -37,4 +37,4 @@ function BallSocketGun:OnBallSocketAttach(player, targeting_first_to, targeting_
 	SpawnHistory.AddItemToHistory(player, cable)
 end
 
-BallSocketGun.SubscribeRemote("BallSocketAttach", BallSocketGun.OnBallSocketAttach)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(BallSocketGun, "BallSocketAttach", BallSocketGun.OnBallSocketAttach)

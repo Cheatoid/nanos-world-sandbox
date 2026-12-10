@@ -25,4 +25,4 @@ function TrailGun:OnSpawnTrail(player, hit_location, relative_location, relative
 	Particle(hit_location, rotation, "nanos-world::P_DirectionalBurst"):SetParameterColor("Color", trail.color)
 end
 
-TrailGun.SubscribeRemote("SpawnTrail", TrailGun.OnSpawnTrail)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(TrailGun, "SpawnTrail", TrailGun.OnSpawnTrail)

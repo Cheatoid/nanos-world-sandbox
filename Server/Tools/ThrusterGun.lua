@@ -32,4 +32,4 @@ function ThrusterGun:OnSpawnThruster(player, hit_location, relative_location, re
 	Particle(hit_location, rotation, "nanos-world::P_DirectionalBurst")
 end
 
-ThrusterGun.SubscribeRemote("SpawnThruster", ThrusterGun.OnSpawnThruster)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(ThrusterGun, "SpawnThruster", ThrusterGun.OnSpawnThruster)

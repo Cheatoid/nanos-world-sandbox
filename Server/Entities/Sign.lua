@@ -29,4 +29,4 @@ function Sign:SetText(player, text)
 	-- TODO add line breaks automatically?
 end
 
-Sign.SubscribeRemote("SetText", Sign.SetText)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(Sign, "SetText", Sign.SetText)

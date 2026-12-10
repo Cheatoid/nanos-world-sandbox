@@ -61,7 +61,7 @@ function Thruster:SetParticleAsset(player, particle_asset)
 	self:BroadcastRemoteEvent("UpdateParticleAsset", Reliability.Reliable, particle_asset)
 end
 
-Thruster.SubscribeRemote("SetActive", Thruster.SetActive)
-Thruster.SubscribeRemote("SetSoundAsset", Thruster.SetSoundAsset)
-Thruster.SubscribeRemote("SetParticleAsset", Thruster.SetParticleAsset)
-Thruster.SubscribeRemote("SetCustomForce", Thruster.SetCustomForce)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(Thruster, "SetActive", Thruster.SetActive)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(Thruster, "SetSoundAsset", Thruster.SetSoundAsset)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(Thruster, "SetParticleAsset", Thruster.SetParticleAsset)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(Thruster, "SetCustomForce", Thruster.SetCustomForce)

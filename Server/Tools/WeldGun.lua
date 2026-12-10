@@ -50,4 +50,4 @@ function WeldGun:OnWeld(player, targeting_first_to, targeting_second_to, targeti
 	Particle(welding_start_world_location, Rotator(), "nanos-world::P_OmnidirectionalBurst")
 end
 
-WeldGun.SubscribeRemote("Weld", WeldGun.OnWeld)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(WeldGun, "Weld", WeldGun.OnWeld)

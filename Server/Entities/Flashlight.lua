@@ -74,7 +74,7 @@ function Flashlight:SetActive(player, active)
 end
 
 
-Flashlight.SubscribeRemote("SetActive", Flashlight.SetActive)
-Flashlight.SubscribeRemote("ToggleLight", Flashlight.ToggleLight)
-Flashlight.SubscribeRemote("SetColor", Flashlight.SetColor)
-Flashlight.SubscribeRemote("SetIntensity", Flashlight.SetIntensity)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(Flashlight, "SetActive", Flashlight.SetActive)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(Flashlight, "ToggleLight", Flashlight.ToggleLight)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(Flashlight, "SetColor", Flashlight.SetColor)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(Flashlight, "SetIntensity", Flashlight.SetIntensity)

@@ -142,8 +142,8 @@ end
 
 Chair.Subscribe("Interact", Chair.OnInteract)
 Chair.Subscribe("Destroy", Chair.StandUpAll)
-Chair.SubscribeRemote("SetStyle", Chair.SetStyle)
-Chair.SubscribeRemote("StandUp", Chair.OnStandUpRequest)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(Chair, "SetStyle", Chair.SetStyle)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(Chair, "StandUp", Chair.OnStandUpRequest)
 
 -- A seated character leaves its chair when it dies, ragdolls or goes away
 local function StandUpFromChair(character)

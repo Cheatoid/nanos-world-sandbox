@@ -71,6 +71,6 @@ function CCTV:OnDestroy()
 end
 
 CCTV.Subscribe("Destroy", CCTV.OnDestroy)
-CCTV.SubscribeRemote("SetModel", function(self, player, mesh) SetTVModel(self, player, mesh) end)
-CCTV.SubscribeRemote("SetCamera", CCTV.SetCamera)
-CCTV.SubscribeRemote("SetCableVisible", function(self, player, visible) self:SetCableVisible(player, visible == true) end)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(CCTV, "SetModel", function(self, player, mesh) SetTVModel(self, player, mesh) end)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(CCTV, "SetCamera", CCTV.SetCamera)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(CCTV, "SetCableVisible", function(self, player, visible) self:SetCableVisible(player, visible == true) end)

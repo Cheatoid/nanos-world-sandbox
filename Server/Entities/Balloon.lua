@@ -93,8 +93,8 @@ end
 
 Balloon.Subscribe("TakeDamage", Balloon.OnTakeDamage)
 Balloon.Subscribe("Hit", Balloon.OnHit)
-Balloon.SubscribeRemote("SetCustomForce", Balloon.SetCustomForce)
-Balloon.SubscribeRemote("SetCustomMesh", Balloon.SetCustomMesh)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(Balloon, "SetCustomForce", Balloon.SetCustomForce)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(Balloon, "SetCustomMesh", Balloon.SetCustomMesh)
 
 
 -- Timer for destroying balloons when they gets too high

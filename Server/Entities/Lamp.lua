@@ -126,7 +126,7 @@ function Lamp:OnDestroy()
 end
 
 Lamp.Subscribe("Destroy", Lamp.OnDestroy)
-Lamp.SubscribeRemote("SetType", Lamp.SetType)
-Lamp.SubscribeRemote("SetColor", Lamp.SetColor)
-Lamp.SubscribeRemote("SetIntensity", Lamp.SetIntensity)
-Lamp.SubscribeRemote("SetActive", Lamp.SetActive)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(Lamp, "SetType", Lamp.SetType)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(Lamp, "SetColor", Lamp.SetColor)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(Lamp, "SetIntensity", Lamp.SetIntensity)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(Lamp, "SetActive", Lamp.SetActive)

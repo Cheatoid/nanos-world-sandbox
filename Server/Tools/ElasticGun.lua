@@ -38,4 +38,4 @@ function ElasticGun:OnElasticAttach(player, targeting_first_to, targeting_first_
 	SpawnHistory.AddItemToHistory(player, cable)
 end
 
-ElasticGun.SubscribeRemote("ElasticAttach", ElasticGun.OnElasticAttach)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(ElasticGun, "ElasticAttach", ElasticGun.OnElasticAttach)

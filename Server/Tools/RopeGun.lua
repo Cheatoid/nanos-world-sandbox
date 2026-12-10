@@ -37,4 +37,4 @@ function RopeGun:OnRopeAttach(player, targeting_first_to, targeting_first_relati
 	SpawnHistory.AddItemToHistory(player, cable)
 end
 
-RopeGun.SubscribeRemote("RopeAttach", RopeGun.OnRopeAttach)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(RopeGun, "RopeAttach", RopeGun.OnRopeAttach)

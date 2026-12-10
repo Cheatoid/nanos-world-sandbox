@@ -84,4 +84,4 @@ function Ball:OnDestroy()
 end
 
 Ball.Subscribe("Destroy", Ball.OnDestroy)
-Ball.SubscribeRemote("SetStyle", Ball.SetStyle)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(Ball, "SetStyle", Ball.SetStyle)

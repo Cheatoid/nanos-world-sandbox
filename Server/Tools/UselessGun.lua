@@ -91,4 +91,4 @@ function UselessGun:OnUselessObject(player, entity, hit_location, direction)
 	Particle(hit_location, direction:ToOrientationRotator(), "nanos-world::P_DirectionalBurst")
 end
 
-UselessGun.SubscribeRemote("UselessObject", UselessGun.OnUselessObject)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(UselessGun, "UselessObject", UselessGun.OnUselessObject)

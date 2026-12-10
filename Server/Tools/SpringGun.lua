@@ -39,4 +39,4 @@ function SpringGun:OnSpringAttach(player, targeting_first_to, targeting_first_re
 	SpawnHistory.AddItemToHistory(player, cable)
 end
 
-SpringGun.SubscribeRemote("SpringAttach", SpringGun.OnSpringAttach)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(SpringGun, "SpringAttach", SpringGun.OnSpringAttach)

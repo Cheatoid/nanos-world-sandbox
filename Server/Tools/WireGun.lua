@@ -71,5 +71,5 @@ function WireGun:UnWireAll(player, entity)
 end
 
 
-WireGun.SubscribeRemote("Wire", WireGun.OnWire)
-WireGun.SubscribeRemote("UnWireAll", WireGun.UnWireAll)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(WireGun, "Wire", WireGun.OnWire)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(WireGun, "UnWireAll", WireGun.UnWireAll)

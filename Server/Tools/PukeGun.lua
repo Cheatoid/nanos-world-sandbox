@@ -57,9 +57,9 @@ function PukeGun:OnSetCadence(player, cadence)
 end
 
 PukeGun.Subscribe("Fire", PukeGun.OnFire)
-PukeGun.SubscribeRemote("SetOption", PukeGun.OnSetOption)
-PukeGun.SubscribeRemote("SetCustomForce", PukeGun.OnSetForce)
-PukeGun.SubscribeRemote("SetCadence", PukeGun.OnSetCadence)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(PukeGun, "SetOption", PukeGun.OnSetOption)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(PukeGun, "SetCustomForce", PukeGun.OnSetForce)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(PukeGun, "SetCadence", PukeGun.OnSetCadence)
 
 
 -- Custom Options

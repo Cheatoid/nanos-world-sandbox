@@ -29,4 +29,4 @@ function ButtonGun:OnSpawnButton(player, hit_location, relative_location, relati
 	Particle(hit_location, rotation, "nanos-world::P_DirectionalBurst")
 end
 
-ButtonGun.SubscribeRemote("SpawnButton", ButtonGun.OnSpawnButton)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(ButtonGun, "SpawnButton", ButtonGun.OnSpawnButton)

@@ -58,4 +58,4 @@ function WheelGun:OnSpawnWheel(player, hit_location, relative_location, relative
 	Particle(hit_location, base_rotation_quaternion:Rotator(), "nanos-world::P_DirectionalBurst")
 end
 
-WheelGun.SubscribeRemote("SpawnWheel", WheelGun.OnSpawnWheel)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(WheelGun, "SpawnWheel", WheelGun.OnSpawnWheel)

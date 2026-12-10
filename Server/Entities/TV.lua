@@ -102,8 +102,8 @@ end
 
 TV.Subscribe("Destroy", TV.OnDestroy)
 TV.Subscribe("Interact", TV.OnInteract)
-TV.SubscribeRemote("SetWebsite", TV.SetWebsite)
-TV.SubscribeRemote("SetModel", TV.SetModel)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(TV, "SetWebsite", TV.SetWebsite)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(TV, "SetModel", TV.SetModel)
 
 
 -- Extracts Video ID from YouTube URL

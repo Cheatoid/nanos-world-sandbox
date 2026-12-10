@@ -157,5 +157,5 @@ function Target:OnDestroy()
 end
 
 Target.Subscribe("Destroy", Target.OnDestroy)
-Target.SubscribeRemote("SetStyle", Target.SetStyle)
-Target.SubscribeRemote("SetResetTime", Target.SetResetTime)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(Target, "SetStyle", Target.SetStyle)
+Sandbox.RemoteMiddleware.SubscribeClassRemote(Target, "SetResetTime", Target.SetResetTime)
